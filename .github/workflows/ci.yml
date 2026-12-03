@@ -16,30 +16,33 @@ jobs:
     rust:
         name: Rust
         runs-on: ubuntu-latest
-        services:
-            postgres:
-                image: postgres:18-alpine
-                env:
-                    POSTGRES_PASSWORD: password
-                    POSTGRES_DB: laravel
-                ports:
-                    - 5432:5432
-                options: >-
-                    --health-cmd "pg_isready -U postgres"
-                    --health-interval 5s
-                    --health-timeout 5s
-                    --health-retries 10
         env:
             CARGO_TERM_COLOR: always
             CARGO_INCREMENTAL: 0
             # Override .cargo/config.toml's shared local build-dir for rust-cache...
             CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
             DATABASE_URL: postgres://postgres:password@127.0.0.1:5432/laravel
+            BROADCAST_CONNECTION: discard
+            # The laravel-rust commit the app is built against; Cargo.toml patches it in from ../rust-framework.
+            FRAMEWORK_SHA: 9c7cb18009ed2a8fafc4b51c96bb70d45b15704c
         steps:
             - uses: actions/checkout@v7
 
-            - uses: dtolnay/rust-toolchain@stable
+            - name: Check out the framework with the app's patch
+              run: |
+                  git clone --quiet https://github.com/laravel/rust-framework.git ../rust-framework
+                  git -C ../rust-framework checkout --quiet "$FRAMEWORK_SHA"
+                  git -C ../rust-framework apply "$GITHUB_WORKSPACE/patches/laravel-rust-drop-extension-tables.patch"
+
+            - name: Start PostgreSQL with PostGIS and pgRouting
+              run: |
+                  docker build --quiet -t patio-vivo-postgis docker/postgres
+                  docker run -d --name pg -p 5432:5432 -e POSTGRES_PASSWORD=password -e POSTGRES_DB=laravel patio-vivo-postgis
+                  for _ in $(seq 1 30); do docker exec pg pg_isready -U postgres -d laravel && break; sleep 2; done
+
+            - uses: dtolnay/rust-toolchain@master
               with:
+                  toolchain: '1.99'
                   components: rustfmt, clippy
 
             - name: Check formatting
@@ -63,7 +66,7 @@ jobs:
 
             - uses: actions/setup-node@v7
               with:
-                  node-version: 24
+                  node-version: 22
                   cache: npm
 
             - name: Install dependencies
@@ -74,6 +77,9 @@ jobs:
 
             - name: Lint and format
               run: npm run check
+
+            - name: Unit tests
+              run: npx vitest run
 
             - name: Build assets
               run: npm run build
