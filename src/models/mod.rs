@@ -1,3 +1,27 @@
+mod dock;
+mod location;
+mod mission;
+mod order;
+mod order_line;
+mod product;
+mod simulation;
+mod stock;
+mod stock_movement;
 mod user;
+mod vehicle;
+mod warehouse;
+mod worker;
 
+pub use dock::Dock;
+pub use location::{Location, LocationKind};
+pub use mission::Mission;
+pub use order::{Order, OrderStatus};
+pub use order_line::OrderLine;
+pub use product::{Product, ProductStorage};
+pub use simulation::Simulation;
+pub use stock::Stock;
+pub use stock_movement::StockMovement;
 pub use user::{User, UserFactory};
+pub use vehicle::{Vehicle, VehicleType};
+pub use warehouse::{Warehouse, WarehouseKind};
+pub use worker::{Worker, WorkerRole};

@@ -1,4 +1,6 @@
 mod inspire;
+mod missions;
+mod orders;
 
 use laravel::schedule::{self, Schedule};
 

@@ -1,0 +1,138 @@
+{
+    "description": "Shared by tests/motion.rs and resources/js/lib/waretrack/motion.test.ts: both implementations must produce these states.",
+    "route": {
+        "path": [
+            [0, 0],
+            [0, 10],
+            [6, 10]
+        ],
+        "stops": [
+            {
+                "distance": 10,
+                "dwellS": 4,
+                "label": "Doca"
+            }
+        ],
+        "reversed": [[10, 16]]
+    },
+    "speed": 2,
+    "samples": [
+        {
+            "t": -1,
+            "expect": {
+                "x": 0,
+                "y": 0,
+                "heading": 0,
+                "distance": 0,
+                "phase": "pending",
+                "stop": 0,
+                "progress": 0,
+                "remainingS": 12
+            }
+        },
+        {
+            "t": 0,
+            "expect": {
+                "x": 0,
+                "y": 0,
+                "heading": 0,
+                "distance": 0,
+                "phase": "moving",
+                "stop": 0,
+                "progress": 0,
+                "remainingS": 12
+            }
+        },
+        {
+            "t": 2.5,
+            "expect": {
+                "x": 0,
+                "y": 5,
+                "heading": 0,
+                "distance": 5,
+                "phase": "moving",
+                "stop": 0,
+                "progress": 0.20833333333333334,
+                "remainingS": 9.5
+            }
+        },
+        {
+            "t": 5,
+            "expect": {
+                "x": 0,
+                "y": 10,
+                "heading": 0,
+                "distance": 10,
+                "phase": "dwelling",
+                "stop": 0,
+                "progress": 0.4166666666666667,
+                "remainingS": 7
+            }
+        },
+        {
+            "t": 7,
+            "expect": {
+                "x": 0,
+                "y": 10,
+                "heading": 0,
+                "distance": 10,
+                "phase": "dwelling",
+                "stop": 0,
+                "progress": 0.5833333333333334,
+                "remainingS": 5
+            }
+        },
+        {
+            "t": 9,
+            "expect": {
+                "x": 0,
+                "y": 10,
+                "heading": 0,
+                "distance": 10,
+                "phase": "moving",
+                "stop": null,
+                "progress": 0.75,
+                "remainingS": 3
+            }
+        },
+        {
+            "t": 10,
+            "expect": {
+                "x": 2,
+                "y": 10,
+                "heading": -1.5707963267948966,
+                "distance": 12,
+                "phase": "moving",
+                "stop": null,
+                "progress": 0.8333333333333334,
+                "remainingS": 2
+            }
+        },
+        {
+            "t": 12,
+            "expect": {
+                "x": 6,
+                "y": 10,
+                "heading": -1.5707963267948966,
+                "distance": 16,
+                "phase": "arrived",
+                "stop": null,
+                "progress": 1,
+                "remainingS": 0
+            }
+        },
+        {
+            "t": 20,
+            "expect": {
+                "x": 6,
+                "y": 10,
+                "heading": -1.5707963267948966,
+                "distance": 16,
+                "phase": "arrived",
+                "stop": null,
+                "progress": 1,
+                "remainingS": 0
+            }
+        }
+    ]
+}
