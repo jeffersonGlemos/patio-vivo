@@ -80,6 +80,9 @@ jobs:
 
             - name: Unit tests
               run: npx vitest run
+              env:
+                  # vitest loads the Vite config, whose Laravel plugin refuses a dev server in CI; no server starts here.
+                  LARAVEL_BYPASS_ENV_CHECK: 1
 
             - name: Build assets
               run: npm run build
